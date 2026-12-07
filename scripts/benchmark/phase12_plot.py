@@ -10,6 +10,7 @@ import statistics as st
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -191,25 +192,66 @@ def budget_plots():
         axes[1,col].set_ylabel('First-five excess TPOT\n(ms/token; paired baseline)');axes[1,col].axhline(0,color='#89949D',lw=.8)
     axes[0,0].legend(fontsize=8);fig.suptitle('Phase12 · Token-budget trade-offs',fontsize=15,fontweight='bold')
     finish(fig,d,'token-budget-background','Fresh service; 5 repeats; identical inputs/events. GPU memory fraction: 0.95, except 384 uses 0.96 after invalid cache-eviction pilot.\nBudget also changes initial admission; no guarantee of full/equal participation. Zero-wave repeats remain in whole-output mean.')
-    fig,axes=plt.subplots(1,3,figsize=(14,4.8))
+    budget_tradeoff_plot(d,groups)
+    (d/'README.md').write_text('# Phase12 / token budget补充\n\n2048/1024/512/384分别用新服务运行，背景和干扰输入、四并发事件及相位相同。token-budget-background比较全部输出TPOT与五步窗口配对超额；token-budget-tradeoff在batch250比较背景TPOT、干扰TTFT、拆分块数和延后完成比例。\n\n预算128小于max_num_seqs254，不满足当前vLLM配置约束；384可给250条背景decode之外留下134 tokens/step，但不会保证FCFS对四条prefill均分这134 tokens。延后到背景结束之后的工作没有删除。图中低背景TPOT不自动代表整体吞吐或所有请求时延提升。\n\n容量适配：2048/1024/512服务GPU显存比例0.95；384首次先导出现Append历史淘汰，原始证据保留并排除正式统计，仅384改为0.96后重新先导。各档实际KV池见证据capacity.json。预算也改变背景初始接纳，不能将差异完全归因于干扰拆分，或声称所有条件仅预算不同。\n\ntradeoff左图：颜色表示budget，空心圆表示Append，实心方块表示Full；误差棒单独绘制在节点下方。Append局部放大图保留真实坐标，标出全部四档budget；不移动数据点。\n')
+    return groups
+
+
+def budget_tradeoff_plot(d,groups):
+    palette={2048:'#436A9E',1024:'#169C88',512:'#E38B33',384:'#996BA7'}
+    fig,axes=plt.subplots(1,3,figsize=(15,5.6))
+    zoom=axes[0].inset_axes([.08,.43,.47,.36])
+    zoom.set_title('Append detail (same coordinates)',fontsize=8)
+    zoom.set_xlim(43.4,46.5);zoom.set_ylim(125,265)
+    zoom.set_xticks([44,45,46]);zoom.set_yticks([150,200,250])
+    zoom.tick_params(labelsize=7)
+    zoom.set_facecolor('#F8FAFC')
+    for spine in zoom.spines.values():spine.set_visible(True);spine.set_edgecolor('#AAB4BF')
+    offsets={2048:(8,0),1024:(0,-13),512:(7,7),384:(-8,9)}
+    def point(ax,r,marker,color):
+        x=r['tpot_ms'];y=r['mean_interferer_ttft_ms']
+        ax.errorbar(x['mean'],y['mean'],xerr=x['sd'],yerr=y['sd'],fmt='none',
+            ecolor=color,elinewidth=1,capsize=2,alpha=.7,zorder=2)
+        ax.plot(x['mean'],y['mean'],linestyle='none',marker=marker,markersize=7,
+            markerfacecolor='white' if marker=='o' else color,markeredgecolor=color,
+            markeredgewidth=1.6,zorder=4)
     for scenario,marker in [('append_prefill','o'),('full_prefill','s')]:
         for budget,color in palette.items():
             r=next(r for r in groups if r['batch']==250 and r['budget']==budget and r['scenario']==scenario)
-            axes[0].errorbar(r['tpot_ms']['mean'],r['mean_interferer_ttft_ms']['mean'],xerr=r['tpot_ms']['sd'],yerr=r['mean_interferer_ttft_ms']['sd'],
-                marker=marker,color=color,capsize=3,label=f'{budget} / {"Append" if marker=="o" else "Full"}')
+            point(axes[0],r,marker,color)
+            if scenario=='append_prefill':
+                point(zoom,r,marker,color)
+                zoom.annotate(str(budget),(r['tpot_ms']['mean'],r['mean_interferer_ttft_ms']['mean']),
+                    xytext=offsets[budget],textcoords='offset points',fontsize=7,color=color,zorder=5)
+            else:
+                axes[0].annotate(str(budget),(r['tpot_ms']['mean'],r['mean_interferer_ttft_ms']['mean']),
+                    xytext=(7,7) if budget!=1024 else (-27,10),textcoords='offset points',fontsize=8,color=color)
         rr=sorted([r for r in groups if r['batch']==250 and r['scenario']==scenario],key=lambda r:r['budget'])
         xx=[r['budget'] for r in rr]
         axes[1].plot(xx,[r['mean_chunks_per_request']['mean'] for r in rr],marker=marker,label=LABELS[scenario])
         axes[2].plot(xx,[100*r['late_interferers']/r['interferers'] for r in rr],marker=marker,label=LABELS[scenario])
     axes[0].set_xlabel('Whole-output background TPOT (ms/token)');axes[0].set_ylabel('Mean interferer TTFT (ms)');axes[0].set_title('Batch 250: background / interferer trade-off')
-    axes[0].legend(loc='center right',ncol=2,fontsize=7.5,title='Budget / scenario',title_fontsize=8)
+    axes[0].set_xlim(42,85);axes[0].set_ylim(0,4700)
     axes[1].set_xlabel('Token budget');axes[1].set_ylabel('Scheduled chunks / interferer');axes[1].set_title('Prefill splitting');axes[1].legend(fontsize=8)
     axes[2].set_xlabel('Token budget');axes[2].set_ylabel('Interferers finishing after background (%)');axes[2].set_title('Delayed interference');axes[2].set_ylim(-2,102)
     for ax in axes[1:]:ax.set_xticks([384,512,1024,2048]);ax.tick_params(axis='x',labelrotation=35)
-    fig.suptitle('Phase12 · Smaller chunks must also be assessed for queueing',fontsize=15,fontweight='bold')
-    finish(fig,d,'token-budget-tradeoff','Do not interpret lower background TPOT alone as an overall improvement: smaller budgets may defer interference beyond background completion.\nmax_num_seqs=254 makes budget128 invalid in this vLLM configuration; 384 is the smallest tested budget. All requested waves are preserved.')
-    (d/'README.md').write_text('# Phase12 / token budget补充\n\n2048/1024/512/384分别用新服务运行，背景和干扰输入、四并发事件及相位相同。token-budget-background比较全部输出TPOT与五步窗口配对超额；token-budget-tradeoff在batch250比较背景TPOT、干扰TTFT、拆分块数和延后完成比例。\n\n预算128小于max_num_seqs254，不满足当前vLLM配置约束；384可给250条背景decode之外留下134 tokens/step，但不会保证FCFS对四条prefill均分这134 tokens。延后到背景结束之后的工作没有删除。图中低背景TPOT不自动代表整体吞吐或所有请求时延提升。\n\n容量适配：2048/1024/512服务GPU显存比例0.95；384首次先导出现Append历史淘汰，原始证据保留并排除正式统计，仅384改为0.96后重新先导。各档实际KV池见证据capacity.json。预算也改变背景初始接纳，不能将差异完全归因于干扰拆分，或声称所有条件仅预算不同。\n')
-    return groups
+    handles=[Line2D([],[],color=color,lw=3,label=f'Budget {budget}') for budget,color in palette.items()]
+    handles.extend([Line2D([],[],linestyle='none',marker='o',markersize=7,markerfacecolor='white',
+        markeredgecolor='#354454',markeredgewidth=1.6,label='Append (open circle)'),
+        Line2D([],[],linestyle='none',marker='s',markersize=7,color='#354454',label='Full (filled square)')])
+    fig.suptitle('Phase12 · Smaller chunks must also be assessed for queueing',fontsize=15,fontweight='bold',y=.98)
+    fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.92),ncol=6,fontsize=9,
+        title='Left panel: budget colors and scenario shapes',title_fontsize=9)
+    fig.text(.01,.015,'Points: 5-repeat means; bars: sample SD. Left inset enlarges Append without shifting any observations.\n'
+        'Lower background TPOT alone is not an overall improvement: small budgets can defer interference beyond background completion.\n'
+        'max_num_seqs=254 excludes budget128 here; 384 uses GPU memory fraction 0.96 (others 0.95). All requested waves are preserved.',
+        ha='left',va='bottom',fontsize=8,color='#55616C')
+    fig.tight_layout(rect=(0,.11,1,.88))
+    for ext in ('png','svg','pdf'):
+        path=d/('token-budget-tradeoff.'+ext)
+        fig.savefig(path,bbox_inches='tight')
+        if ext=='svg':path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines())+'\n')
+    plt.close(fig)
 
 
 if __name__=='__main__':
