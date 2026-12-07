@@ -91,3 +91,7 @@ Full 干扰的 GPU 混合步总耗时随 batch 从约 216 ms 增至 319 ms；整
 
 
 继承的注入诊断字段 `target_decode_work` / `actual_min_decode_work` 仍以旧参考点 8 计算，仅为辅助记录，不参与本阶段触发或决定次数；实际触发始终由 `trigger_tokens=32` 与逐请求 `progress` 验证。
+
+## 已有捕获的逐层离线分析
+
+后续复用90份正式Nsight捕获，对120次选定前向核验3360个层区间，补充28层对齐、kernel时间组成、启动API异常和前向之外的GPU工作分析。没有追加推理请求。见[分析文档](PHASE11_NSIGHT_LAYER_ANALYSIS.md)及[新增图目录](../results/figures/phase11/nsight-layer-analysis/README.md)。

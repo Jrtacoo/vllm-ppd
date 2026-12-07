@@ -24,3 +24,5 @@
 复画：在本目录运行 `python generate.py`（需要 NumPy、Matplotlib）。报告和先导开销说明见 [Phase11 文档](../../../docs/TWO_NODE_PHASE11.md)，采样完整性和计数见 [verification.json](verification.json)。Nsight trace 会带来测量开销，先导每条件仅一次；本图属于开启采样的观测值，未扣除假定固定开销。
 
 B=10 的 Append 第 1 次重复包含约 35.16 ms 的 GPU kernel 间隙：该步首尾跨度 60.43 ms，kernel 执行区间并集约 23.40 ms；第 3 次重复相应为 24.78 / 23.86 ms。具体间隙来源未隔离。该点保留在全部 5 次的均值和标准差中，因此小 batch 的大误差条不能直接归因于 Append 计算本身。
+
+后续已有捕获的逐层离线分析：[28层对齐、kernel时间组成与启动API异常](nsight-layer-analysis/README.md)。覆盖90份正式捕获、120次选定前向，没有追加推理。
