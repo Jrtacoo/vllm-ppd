@@ -131,9 +131,17 @@ def curve(ax,rr,fn,color,label,marker='o'):
     ax.set_xlabel('Background decode batch size');ax.set_xlim(5,255)
 
 
-def main_plots():
+def main_plots(*, batches=None, output_directory=None):
     d=OUT/'02-four-prefill-waves';d.mkdir(parents=True,exist_ok=True)
+    if output_directory is not None:
+        d=Path(output_directory);d.mkdir(parents=True,exist_ok=True)
     trials,traj=load('02-four-prefill-waves');assert len(trials)==375
+    if batches is not None:
+        selected=set(batches)
+        assert len(selected)==len(batches) and selected <= {r['batch'] for r in trials}
+        trials=[r for r in trials if r['batch'] in selected]
+        traj=[r for r in traj if r['batch'] in selected]
+        assert len(trials)==len(selected)*3*5
     groups=aggregate(trials);savejson(d/'plot-data.json',dict(trials=trials,groups=groups,trajectories=traj))
     fig,axes=plt.subplots(1,2,figsize=(11,4.6))
     for scenario in COLORS:
@@ -173,6 +181,22 @@ def main_plots():
     axes[0,0].legend(fontsize=7);fig.suptitle('Phase12 · Background decode trajectories (all five repeats)',fontsize=15,fontweight='bold')
     finish(fig,d,'decode-step-trajectories','Unsmoothed observations. Each point averages the background requests that decode in that scheduled step.\nWhole-output and event-window statistics use per-request gaps; this overview retains partial-batch steps and individual repeat peaks.')
     (d/'README.md').write_text('# Phase12 / 每事件四并发干扰\n\nbackground-tpot：全部127个输出间隔的背景TPOT，以及相对同batch/repeat基线的差值。event-windows：以每波首个干扰实际调度为锚点，逐背景请求取后续1/5/16个输出间隔或全部prefill块影响区间，与基线相同输出序号配对；重叠样本去重。只统计有事件的重复，n保存在数据中。\n\ninterferer-latency：干扰TTFT、实际拆分块数，以及在全部背景结束后才结束的干扰比例。decode-step-trajectories：六个代表batch的全部五次原始逐步曲线，不平滑。\n\n事件规则沿用Phase10密集版：8～104输出区间，每4800背景decode token推进量一波，五次均匀相位，平均B/50波；每波4条独立干扰。B10五次合计一波，B250每次五波。GPU显存比例0.95、budget2048、max_seqs254、FCFS/chunked/eager；已完成干扰缓存优先回收，Full不用的预热副本在冷请求到达时回收。该生命周期是本轮显式适配，不是原生默认LRU。\n\n这是4090/Qwen负载扩展实验；事件次数随batch变化，不能直接视为原论文固定四prefill条件的复现。阴影为五次或有事件重复间样本标准差，不是置信区间。\n')
+    if batches is not None:
+        with (d/'README.md').open('a') as f:
+            f.write('\n## 原版六档配对视图\n\n'
+                '仅筛选原版正式实验中batch='+', '.join(map(str,sorted(batches)))+'的数据，每种场景仍保留全部五次重复。'
+                '没有重新运行推理、插值或修改任何测量值；窗口定义和均值±样本标准差的统计方式与原版一致。\n\n'
+                '与[改进版](../02-four-prefill-waves-improved/README.md)按相同文件名配对：\n\n'
+                '| 结果图 | 原版六档 | 改进版 |\n|---|---|---|\n'
+                '| 背景全输出TPOT | [图](background-tpot.png) | [图](../02-four-prefill-waves-improved/background-tpot.png) |\n'
+                '| 事件窗口 | [图](event-windows.png) | [图](../02-four-prefill-waves-improved/event-windows.png) |\n'
+                '| 干扰延迟与拆分 | [图](interferer-latency.png) | [图](../02-four-prefill-waves-improved/interferer-latency.png) |\n'
+                '| 五次逐步轨迹 | [图](decode-step-trajectories.png) | [图](../02-four-prefill-waves-improved/decode-step-trajectories.png) |\n\n'
+                '原版背景256历史＋32新增→128输出，干扰2048历史＋128新增→1输出；'
+                '改进版背景128历史＋32新增→64输出，干扰2048历史＋256新增→1输出。'
+                '原版/改进版的触发区间分别为8～104/8～56，每波工作量间隔分别为4800/2400。'
+                '配对视图使用相同batch和图表结构，各图纵轴按各自数据取值，不强制统一范围。\n\n'
+                '复画：`/workspace/ppd-paper-tools/bin/python scripts/benchmark/phase12_plot.py six`。\n')
     return groups
 
 
@@ -255,7 +279,8 @@ def budget_tradeoff_plot(d,groups):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('mode',choices=['network','main','all']);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('mode',choices=['network','main','all','six']);a=p.parse_args()
     if a.mode in ('network','all'):network()
     if a.mode in ('main','all'):main_plots()
+    if a.mode=='six':main_plots(batches=[10,50,100,150,200,250],output_directory=OUT/'02-four-prefill-waves-six-batches')
     if a.mode=='all':budget_plots()
