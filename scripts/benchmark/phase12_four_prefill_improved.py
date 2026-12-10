@@ -22,6 +22,7 @@ PY = '/workspace/ppd-validation-env/bin/python'
 PLOT_PY = '/workspace/ppd-paper-tools/bin/python'
 BATCHES = [10, 50, 100, 150, 200, 250]
 FORMAL_TRIALS = len(BATCHES) * 3 * 5
+INTERFERER_NEW = 256
 NAMES = (
     'phase12_run.py', 'phase12_operate.py', 'phase12_interference.py',
     'phase12_scheduler.py', 'phase12_validate.py', 'phase12_analyze.py',
@@ -52,9 +53,9 @@ def adapt(name, text):
             ('WORK_PER_EVENT = 4800', 'WORK_PER_EVENT = 2400'),
             ('ACTIVE_START, ACTIVE_END = 8, 104', 'ACTIVE_START, ACTIVE_END = 8, 56'),
             ("tokens('background-history', i, 256)", "tokens('background-history', i, 128)"),
-            ("tokens('interference-new', i, 128)", "tokens('interference-new', i, 256)"),
+            ("tokens('interference-new', i, 128)", f"tokens('interference-new', i, {INTERFERER_NEW})"),
             ('background=dict(history=256, new=32, output=128', 'background=dict(history=128, new=32, output=64'),
-            ('interferer=dict(history=2048, new=128', 'interferer=dict(history=2048, new=256'),
+            ('interferer=dict(history=2048, new=128', f'interferer=dict(history=2048, new={INTERFERER_NEW}'),
             ('active_end=104, work_per_event=4800', 'active_end=56, work_per_event=2400'),
             ('mean all 127 token arrival gaps', 'mean all 63 token arrival gaps'),
             ('prefixes=[p[:256]', 'prefixes=[p[:128]'),
@@ -72,11 +73,11 @@ def adapt(name, text):
             ("/1e6/127-r['token_tpot_ms']", "/1e6/63-r['token_tpot_ms']"),
             ('list(range(1,128))', 'list(range(1,64))'),
             ("expected=128 if t['scenario']=='append_prefill' else 2176",
-             "expected=256 if t['scenario']=='append_prefill' else 2304"),
+             f"expected={INTERFERER_NEW} if t['scenario']=='append_prefill' else {2048 + INTERFERER_NEW}"),
         ]
     elif name == 'phase12_operate.py':
         changes = [('artifacts/phase12-evidence/runtime-runs',
-                    'artifacts/phase12-four-prefill-improved-evidence/runtime-runs')]
+                    f'{E.relative_to(ROOT)}/runtime-runs')]
     elif name == 'phase12_run.py':
         changes = [
             ('ROOT=Path(__file__).resolve().parents[2]', f'ROOT=Path({str(ROOT)!r})'),
@@ -87,12 +88,12 @@ def adapt(name, text):
             ("E=ROOT/'artifacts/phase12-evidence';OUT=ROOT/'results/figures/phase12'",
              f'E=Path({str(E)!r});OUT=Path({str(OUT)!r})'),
             ("d=OUT/'02-four-prefill-waves';d.mkdir", 'd=OUT;d.mkdir'),
-            ('Full (recompute 2K + 128)', 'Full (recompute 2K + 256)'),
+            ('Full (recompute 2K + 128)', f'Full (recompute 2K + {INTERFERER_NEW})'),
             ('All 127 output gaps', 'All 63 output gaps'),
             ('Background 256 history + 32 new → 128 output; interferer 2K history + 128 new',
-             'Background 128 history + 32 new → 64 output; interferer 2K history + 256 new'),
+             f'Background 128 history + 32 new → 64 output; interferer 2K history + {INTERFERER_NEW} new'),
             ('Phase12 · Four concurrent prefills at each Phase10 event',
-             'Phase12 extension · Four-prefill waves, shorter background'),
+             f'Phase12 extension · Four-prefill waves, {INTERFERER_NEW} new tokens'),
             ('全部127个输出间隔', '全部63个输出间隔'),
             ('8～104输出区间，每4800背景decode token', '8～56输出区间，每2400背景decode token'),
             ('# Phase12 / 每事件四并发干扰', '# Phase12 / 四并发干扰改进实验（背景输出64）'),
@@ -123,7 +124,7 @@ def prepare():
         node='dcn9', model='Qwen2.5-7B-Instruct', dtype='bfloat16',
         batches=BATCHES, repeats=5, formal_trials=FORMAL_TRIALS,
         background=dict(history=128, new=32, output=64, independent=True),
-        interferer=dict(history=2048, new=256, output=1, requests_per_wave=4),
+        interferer=dict(history=2048, new=INTERFERER_NEW, output=1, requests_per_wave=4),
         trigger=dict(start=8, end=56, work_per_wave=2400, mean_waves='batch/50'),
         scheduler=dict(policy='fcfs', chunked_prefill=True, eager=True,
                        token_budget=2048, max_num_seqs=254, max_model_len=18432,
@@ -145,7 +146,7 @@ def verify_design(client):
         assert all(len(g) <= (batch + 49) // 50 for g in goals)
         bg, interferers = client.construct(pool, batch, 1, 42)
         assert len(bg) == batch and all(len(p) == 160 for p in bg)
-        assert all(len(p) == 2304 for p in interferers)
+        assert all(len(p) == 2048 + INTERFERER_NEW for p in interferers)
         assert len({tuple(p) for p in bg + interferers}) == len(bg + interferers)
         assert client.construct(pool, batch, 1, 42) == (bg, interferers)
         plan[str(batch)] = goals
@@ -166,7 +167,7 @@ def run_snapshot():
     try:
         save(E / 'inventory-before.json', runner.op.inventory())
         runner.run_inference('02-four-prefill-waves', 2048, BATCHES,
-                             tag_suffix='-short64-six-batches', source_dir=source)
+                             tag_suffix=f'-short64-new{INTERFERER_NEW}-six-batches', source_dir=source)
         runner.command([PLOT_PY, str(source / 'phase12_plot.py'), 'main'], E / 'plot.log')
         verification = json.loads((E / '02-four-prefill-waves/budget-2048/verification.json').read_text())
         assert verification['passed'] and verification['formal_trials'] == FORMAL_TRIALS
@@ -180,7 +181,7 @@ def run_snapshot():
                 continue
             sync.append(runner.copy_remote('dcn9', path, path.relative_to(E), E))
         save(E / 'sync-verification.json', dict(passed=True, files=sync))
-        print('PHASE12 SHORT64 COMPLETE', flush=True)
+        print(f'PHASE12 SHORT64 NEW{INTERFERER_NEW} COMPLETE', flush=True)
     except BaseException as exc:
         save(E / 'failure.json', dict(error=repr(exc), wall_ns=time.time_ns()))
         save(E / 'status.json', dict(state='failed', error=repr(exc), wall_ns=time.time_ns()))
@@ -188,9 +189,15 @@ def run_snapshot():
 
 
 def main():
+    global INTERFERER_NEW, E, OUT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['prepare', 'run'])
+    parser.add_argument('--interferer-new', type=int, choices=[256, 512], default=256)
     args = parser.parse_args()
+    INTERFERER_NEW = args.interferer_new
+    if INTERFERER_NEW != 256:
+        E = ROOT / f'artifacts/phase12-four-prefill-improved-new{INTERFERER_NEW}-evidence'
+        OUT = ROOT / f'results/figures/phase12/02-four-prefill-waves-improved-new{INTERFERER_NEW}'
     if args.action == 'prepare':
         print(prepare())
     else:
