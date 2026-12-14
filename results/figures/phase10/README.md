@@ -72,3 +72,7 @@ python generate.py
 ```
 
 `plot-data.json` 保存全部 trial、组统计、事件与正式审计；`step-trajectories.json` 保存图中每步数据；`event-windows.json` 保存四种窗口的逐事件结果；`measurement-diagnostics.json` 保存观察开销、显存与输出配对诊断。`generate.py` 可独立生成上述四组 PNG/SVG/PDF。运行源码和最终绘图源码的 SHA256 在 `source-provenance.json`。完整方案与阶段报告见 [TWO_NODE_PHASE10.md](../../../docs/TWO_NODE_PHASE10.md)。
+
+## 背景64输出、干扰新增512的补充实验
+
+[单请求干扰补充](single-prefill-new512/README.md)：背景128历史＋32新增→64输出；干扰2048历史＋512新增→1输出。沿用最新四并发组的六档batch及波次位置，每波改为1条，结果独立保存。
