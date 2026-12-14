@@ -1,5 +1,7 @@
 # Phase10 / 单请求干扰补充（背景输出64，干扰新增512）
 
+[返回 Phase10](../README.md) · [全部阶段](../../README.md)
+
 background-tpot：全部63个输出间隔的背景TPOT，以及相对同batch/repeat基线的差值。event-windows：以每波首个干扰实际调度为锚点，逐背景请求取后续1/5/16个输出间隔或全部prefill块影响区间，与基线相同输出序号配对；重叠样本去重。只统计有事件的重复，n保存在数据中。
 
 interferer-latency：干扰TTFT、实际拆分块数，以及在全部背景结束后才结束的干扰比例。decode-step-trajectories：六个代表batch的全部五次原始逐步曲线，不平滑。
@@ -24,3 +26,11 @@ interferer-latency：干扰TTFT、实际拆分块数，以及在全部背景结�
 单位ms/token，五次均值±样本标准差。与四并发组的各自配对基线增量见 `single-vs-four-comparison.json`。
 
 [完整报告](../../../../docs/PHASE10_SINGLE_PREFILL_NEW512.md)；[对应四并发组](../../phase12/02-four-prefill-waves-improved-new512/README.md)。
+
+## 图表入口与比较范围
+
+- [背景全输出TPOT](background-tpot.png)与[事件窗口](event-windows.png)分别反映全部63个间隔和实际干扰调度后的局部影响。
+- [干扰请求延迟](interferer-latency.png)记录TTFT、拆分和完成时机，[逐步轨迹](decode-step-trajectories.png)保留五次重复的峰值。
+- [四并发配对组](../../phase12/02-four-prefill-waves-improved-new512/README.md)使用每波4条独立输入，本组只提交其中第1条。各轮测量时间和基线存在差异，配对增量保存在 [single-vs-four-comparison.json](single-vs-four-comparison.json)。
+
+全部四图均提供同名SVG/PDF，逐重复快照见 [plot-data.json](plot-data.json)，原始证据在 `artifacts/phase10-single-prefill-new512-evidence/`。绘图使用该轮冻结的 `source-code/phase12_plot.py main`，具体位置见完整报告，重画只需数据与绘图依赖。

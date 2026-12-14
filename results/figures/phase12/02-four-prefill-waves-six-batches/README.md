@@ -1,5 +1,7 @@
 # Phase12 / 每事件四并发干扰
 
+[返回 Phase12](../README.md) · [全部阶段](../../README.md)
+
 background-tpot：全部127个输出间隔的背景TPOT，以及相对同batch/repeat基线的差值。event-windows：以每波首个干扰实际调度为锚点，逐背景请求取后续1/5/16个输出间隔或全部prefill块影响区间，与基线相同输出序号配对；重叠样本去重。只统计有事件的重复，n保存在数据中。
 
 interferer-latency：干扰TTFT、实际拆分块数，以及在全部背景结束后才结束的干扰比例。decode-step-trajectories：六个代表batch的全部五次原始逐步曲线，不平滑。
@@ -24,3 +26,9 @@ interferer-latency：干扰TTFT、实际拆分块数，以及在全部背景结�
 原版背景256历史＋32新增→128输出，干扰2048历史＋128新增→1输出；改进版背景128历史＋32新增→64输出，干扰2048历史＋256新增→1输出。原版/改进版的触发区间分别为8～104/8～56，每波工作量间隔分别为4800/2400。配对视图使用相同batch和图表结构，各图纵轴按各自数据取值，不强制统一范围。
 
 复画：`/workspace/ppd-paper-tools/bin/python scripts/benchmark/phase12_plot.py six`。
+
+## 样本归属
+
+本目录包含6档×3场景×5次＝90个既有trial，属于原版375组的子集。[原版完整25档](../02-four-prefill-waves/README.md)提供主要结论和证据入口，汇总实验总量时不重复计算本目录。
+
+本目录仍是原版256历史＋32新增→128输出背景配置。[512新增改进版](../02-four-prefill-waves-improved-new512/README.md)背景输出缩短为64，逐图比较需同时核对输出间隔数和波次触发区间。

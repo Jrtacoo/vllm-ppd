@@ -1,5 +1,7 @@
 # Figure 2：16K 历史的同上下文 Full / Append 实验
 
+[返回 Phase8](../README.md) · [全部阶段](../../README.md)
+
 单 RTX 4090 / Qwen2.5-7B。Full 与 append 提交相同的 **16,384-token 历史 + 1,024-token 新输入**；full 冷缓存重算全部 17,408 token，append 复用历史，只计算新增的 1,024 token。背景请求拥有独立的 **128-token 历史 + 4-token 新输入**，各生成 128 token。历史为合成 token 序列，非先前真实问答的记录。
 
 B=0/10/20/.../200，每点五次重复。B0 没有背景 decode，仅测独立 prefill，不赋予 decode TPOT 或 slowdown 数值。单次干扰在所有背景请求至少生成 8 token 后插入，actual batch、缓存命中和计算 token 数由 scheduler trace 验收。
@@ -95,3 +97,7 @@ B200：Full 为 **15.17 ± 1.10 ms/token**，Append 为 **0.72 ± 0.98 ms/token*
 B200：纯 decode **34.09 ± 0.82 ms**，加 append **34.82 ± 0.55 ms**，加 full **49.38 ± 0.48 ms**。本图是绝对 TPOT；`amortized-128-token-delay` 则是减去纯 decode 后再按 128 均摊的额外延迟。
 
 论文 Figure 2 的纵轴为 Average TPOT (ms)，图例为这三种条件；正文未明确给出与本实验一致的 128-token 平均窗口。其 caption 写明两类 prefill “both processing 1,024 tokens”。本轮采用用户指定的同完整上下文对照：Full 重算 17,408，Append 复用 16,384 并计算 1,024。因此这是相同指标形式下的适配实验，不能仅凭曲线或增幅相近就认定原论文负载和统计口径已被精确复现。
+
+## 同阶段补充与后续
+
+[小干扰组](../small-prefill/README.md)将历史与新增改为256＋32，并提供干扰后前五步图。[历史与预算诊断](../history-budget-diagnostic/README.md)单独控制重算规模和分块。三组均已完成，配置不同，不合并成一条曲线。[Phase10](../../phase10/README.md)进一步按背景工作量增加干扰次数。

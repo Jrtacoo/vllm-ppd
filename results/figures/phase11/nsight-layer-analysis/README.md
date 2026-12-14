@@ -1,5 +1,7 @@
 # Phase11：已有 Nsight 捕获的逐层离线分析
 
+[返回 Phase11](../README.md) · [全部阶段](../../README.md)
+
 复用已有90份正式捕获，不重跑推理。每次重复选一个与干扰输出位置匹配的普通decode前向、一个Append混合前向，以及Full的两个混合前向，共120次前向、3360个推断层区间。标量统计取五次重复；时间线固定展示第三次重复，不对错位波形平均。
 
 | 图 | 用途 |
@@ -28,3 +30,11 @@ python scripts/benchmark/phase11_nsight_layers.py --plots-only
 ```
 
 重新离线提取时去掉`--plots-only`，需本地已有Phase11 SQLite、提取JSON和NPZ。SQLite以只读方式打开。`plot-data.json`保存复画数据，原始kernel映射、逐前向CSV和验收记录在`artifacts/phase11-resource-timeline-evidence/nsight-layer-analysis/`。
+
+## 对齐依据与后续计数器结果
+
+前向NVTX范围和CUDA关联记录用于选定一次模型执行，再按Qwen2算子顺序与重复kernel序列划分28层。层起点使用相应层首个kernel的时间，逐层核验主要算子数量。层号属于由执行证据推断的区间，不能把全部资源下降都解释为层间等待。
+
+层内Other包括归一化、RoPE、KV写入等辅助kernel，模型主体之外也存在外层kernel。没有彩色kernel条的白色区间表示该处未绘制相应kernel，结合memcpy/memset和采样边界后才能讨论设备是否空闲。
+
+[Phase13实验二](../../phase13/experiment2-compute/README.md)已将其中batch10/250、每场景三次的目标前向与NCU算术计数匹配。计数覆盖BF16 Tensor路径，未进一步采集stall等根因指标。原资源图仍使用100微秒SM Active与带宽采样，解释口径保持一致。

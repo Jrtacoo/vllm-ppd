@@ -1,4 +1,6 @@
-# Phase12 / 四并发干扰改进实验（背景输出64）
+# Phase12 / 四并发干扰改进实验（背景输出64、干扰新增512）
+
+[返回 Phase12](../README.md) · [全部阶段](../../README.md)
 
 background-tpot：全部63个输出间隔的背景TPOT，以及相对同batch/repeat基线的差值。event-windows：以每波首个干扰实际调度为锚点，逐背景请求取后续1/5/16个输出间隔或全部prefill块影响区间，与基线相同输出序号配对；重叠样本去重。只统计有事件的重复，n保存在数据中。
 
@@ -24,3 +26,20 @@ interferer-latency：干扰TTFT、实际拆分块数，以及在全部背景结�
 | 250 | 39.94 ± 0.21 | 57.70 ± 0.16 | 121.83 ± 1.05 |
 
 [完整报告](../../../../docs/PHASE12_FOUR_PREFILL_IMPROVED_NEW512.md)。
+
+## 完成情况与图表入口
+
+90组正式trial及9组预检已通过，正式阶段请求共24368条，包含历史预热。实际KV池124736槽，无抢占，全部正式干扰均在背景结束前完成。batch10五次中仅一次有事件，其窗口无法估计重复间标准差。
+
+| 图 | 说明 |
+|---|---|
+| [background-tpot.png](background-tpot.png) | 全部63个背景输出间隔及相对本轮基线的增量 |
+| [event-windows.png](event-windows.png) | 实际干扰调度后的1/5/16间隔与全部prefill块覆盖窗口 |
+| [interferer-latency.png](interferer-latency.png) | 干扰TTFT、实际拆分及背景结束后完成比例 |
+| [decode-step-trajectories.png](decode-step-trajectories.png) | 全部五次重复的逐步原始间隔 |
+
+每图提供SVG/PDF，逐重复快照在 [plot-data.json](plot-data.json)，完整说明见 [报告](../../../../docs/PHASE12_FOUR_PREFILL_IMPROVED_NEW512.md)。原始请求、SSE、调度、失败和验收保存在 `artifacts/phase12-four-prefill-improved-new512-evidence/`。冻结绘图入口为该证据目录的 `source-code/phase12_plot.py main`，需要NumPy、Matplotlib，重画会生成默认README。
+
+[原版六档](../02-four-prefill-waves-six-batches/README.md)采用更长背景输出和不同干扰长度，新旧结果需结合各自基线和窗口解释。
+
+[Phase10单请求配对组](../../phase10/single-prefill-new512/README.md)使用相同背景及干扰长度，每波只提交第1条请求，用于观察每波1条与4条的差异。

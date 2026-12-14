@@ -1,6 +1,8 @@
 # Phase 7：双机 RoCE 下的 PD 与静态 PPD
 
-保存 Phase 7 的三张汇总结果图，每张提供 PNG、SVG 和 PDF。图内使用英文标签，以下提供中文说明。图片已生成，未提交或推送到 GitHub。
+[返回全部阶段](../README.md)
+
+保存 Phase 7 的三张汇总结果图，每张提供 PNG、SVG 和 PDF。图内使用英文标签，以下提供中文说明。本目录记录已生成的图片及统计口径。
 
 ## 结果图
 
@@ -75,3 +77,8 @@ python results/figures/phase7/generate.py --from-snapshot
 - 这是单次、闭环、小样本合成负载实验；Socket 与 RoCE 在不同时间运行，不能仅凭差值推断协议收益或统计显著性。
 - 图应标注为当前双机硬件上的实验结果，不能称为论文完整 Figure 复现或动态 PPD 收益验证。
 
+## 与其他阶段的关系
+
+[Phase5](../../../docs/TWO_NODE_PHASE5.md)提供Socket历史基线，[Phase6](../../../docs/TWO_NODE_PHASE6.md)验证RoCE和独立NCCL，[本阶段报告](../../../docs/TWO_NODE_PHASE7.md)给出真实模型KV传输验收。输入中的turn表示同一会话的轮次，concurrency表示同时进行的会话数。限制输出长度是为了控制decode工作量，缓存中仍会并存不同独立请求的KV。
+
+进一步控制输入规模和协议配对的传输实验见 [Phase9](../phase9/README.md)，独立链路吞吐见 [Phase12实验一](../phase12/01-network/README.md)。这些补充实验的配置与本阶段不同，跨阶段比较需按各自口径解释。

@@ -1,5 +1,7 @@
 # Phase 9：24K 输入补充结果
 
+[返回 Phase9](../README.md) · [全部阶段](../../README.md)
+
 输入 24,576 tokens、输出固定32 tokens，双机串行 PD，Socket/RoCE 各5次。10/10正式请求成功，5对输入完全相同。每条实测 KV payload **1,344 MiB**，全部28层。
 
 ## 结果图
@@ -40,3 +42,7 @@ TX/RX累计为同步 NCCL 调用耗时之和，可能包含对端等待；接收
 - [实验报告](../../../../docs/TWO_NODE_PHASE9_24K.md)：配置、请求构造、预热/清缓存、结果与限制。
 
 24K使用max_model_len=25600、token budget=24576、GPU utilization=0.85、KV buffer=2GiB，配置不同于原六种长度，单独报告。
+
+## 相关对照
+
+[基础六档输入](../README.md)使用不同容量配置。[hot32K](../extension-hot32k/README.md)通过P热缓存进一步减少计算干扰，输出改为1 token。两组分别保存，不能仅按输入长度推断端到端耗时。[独立链路吞吐](../../phase12/01-network/README.md)另外测量主机内存传输。

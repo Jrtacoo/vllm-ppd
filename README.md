@@ -1,37 +1,25 @@
 # PPD: Not All Prefills Are Equal
 
-Single-RTX-4090 adaptation of the paper's Figure 2 (prefill/decode interference):
-[phase eight report](docs/TWO_NODE_PHASE8_CONTEXT16K.md) and
-[results and figures](results/figures/phase8/README.md).
-Phase 8 includes a [history/budget diagnostic](docs/TWO_NODE_PHASE8_DIAGNOSTIC.md)
-at decode batches 10/100/200, alongside the same-context experiment: independent background KV,
-decode batches 0–200, full recomputation of 16K history + 1K new input versus append
-with 16K cached history and 1K new input.
-Current two-server RoCE model KV inference and per-request TTFT/TPOT comparison:
-[two-node phase seven](docs/TWO_NODE_PHASE7.md).
-RoCE and host-staged GPU NCCL preflight:
-[two-node phase six](docs/TWO_NODE_PHASE6.md).
-Socket PD/static PPD latency baseline, with per-request TTFT/TPOT:
-[two-node phase five](docs/TWO_NODE_PHASE5.md).
-Static PPD routing and prefix-cache validation:
-[two-node phase four](docs/TWO_NODE_PHASE4.md).
-Socket PD inference and KV-transfer validation:
-[two-node phase three](docs/TWO_NODE_PHASE3.md).
-Source runtime build and local preflight checks:
-[two-node phase two](docs/TWO_NODE_PHASE2.md).
-Source/model preparation and the container recipe are recorded in
-[two-node phase one](docs/TWO_NODE_PHASE1.md).
+## 双节点 RTX 4090 适配实验进度
 
-For the two-server RTX 4090 launchers, see
-[dcn10 deployment](docs/DCN10_DEPLOYMENT.md),
-[dcn9 deployment](docs/DCN9_DEPLOYMENT.md) and the
-[dcn9 handoff](HANDOFF_DCN9.md). Socket 1P_1D inference and cross-node KV
-transfer, static PPD routing and local prefix-cache reuse have passed small smoke
-checks. Model KV transfer over host-staged RoCE and a 192-request latency run
-have also passed, with Socket/RoCE comparisons saved. The last Phase 7 deployment
-used static PPD over RoCE. At the Phase 8 health check, Proxy was running and
-the original P/D containers were stopped; Phase 8 preserves those states.
-Dynamic routing and sustained-load performance remain unverified.
+截至2026-12-14，Phase1～12已完成阶段实验，Phase13仅实验二完成，实验一和实验三尚未开展。完整结果入口见 [各阶段结果图索引](results/figures/README.md)。
+
+| 阶段 | 内容 | 结果与报告 |
+|---|---|---|
+| Phase1～6 | 环境、Socket真实KV、静态路径、性能基线及RoCE/NCCL预检 | [报告索引](results/figures/README.md) |
+| Phase7 | RoCE真实KV与PD / 静态PPD延迟对照 | [结果](results/figures/phase7/README.md) |
+| Phase8 | Figure2单次干扰、历史与预算诊断、小干扰 | [结果](results/figures/phase8/README.md) |
+| Phase9 | PD传输规模扫描、24K与hot32K | [结果](results/figures/phase9/README.md) |
+| Phase10 | 多波干扰、密集batch扫描、单请求512新增补充 | [结果](results/figures/phase10/README.md) |
+| Phase11 | GPU资源时间线、28层对齐与kernel分析 | [结果](results/figures/phase11/README.md) |
+| Phase12 | 链路吞吐、四并发波次、token budget与改进负载 | [结果](results/figures/phase12/README.md) |
+| Phase13实验二 | BF16 Tensor算力效率与计算优化上界 | [结果](results/figures/phase13/experiment2-compute/README.md)、[报告](docs/PHASE13_EXPERIMENT2_COMPUTE.md) |
+
+当前实验硬件为两台各单张RTX4090、Qwen2.5-7B-Instruct、100 Gb/s RoCE。GPU KV通信经过主机内存中转。静态PPD路径已验证，动态决策策略收益尚未验证。Phase11使用SM Active和显存带宽采样，Phase13实验二补充kernel级BF16 Tensor计数，理论加速上界受其假设条件限制。
+
+双节点部署说明见 [dcn9](docs/DCN9_DEPLOYMENT.md)、[dcn10](docs/DCN10_DEPLOYMENT.md)和 [dcn9交接](HANDOFF_DCN9.md)。各阶段文档中的容器状态属于当时记录，继续实验前应只读核对实际服务状态。
+
+以下保留原项目的方案说明与使用文档。论文描述的指标不自动代表本仓库双节点适配实验的测量结论。
 
 **Dynamic Append-Prefill Routing for Disaggregated Multi-turn LLM Serving**
 

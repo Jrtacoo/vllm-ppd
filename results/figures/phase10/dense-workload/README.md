@@ -1,5 +1,7 @@
 # Phase10：密集 batch 与按背景工作量安排干扰
 
+[返回 Phase10](../README.md) · [全部阶段](../../README.md)
+
 本轮为单 RTX 4090、Qwen2.5-7B BF16 的适配实验，保留此前 Phase10 结果。正式覆盖 batch=10～250 的全部 241 个整数，每条件五次重复；三种主场景共 3,615 组，六个代表 batch 的固定单次对照共 60 组。先导不混入正式结果。
 
 正式审计通过：3,675 组、972,725 条请求（含历史预热），输出 61,621,575 tokens；实际干扰事件 6,350 个。最大调度 2048 tokens、251 条序列，无抢占。缓存、计算量、输入配对与输出长度均逐请求核验。
@@ -60,3 +62,9 @@ Full干扰明显重于Append。batch=250时，相对无干扰的全输出TPOT增
 日志中的观察器平均开销约60.3微秒（按组均值平均），最大单步观察器时间约135.3毫秒。偶发主机调度/观察器长尾未剔除；因此单个局部异常不能直接解释为GPU kernel变慢。五步窗口排除的是不完整的全batch步等无法严格配对的间隔，而非按延迟大小删除样本；全输出端点统计保留全部正式请求。
 
 重画：`python -m pip install -r requirements.txt`，然后 `python generate.py --from-snapshot`。
+
+## 其他配置与后续分析
+
+[原六点结果](../README.md)在低batch每次至少安排一次干扰，本组保留零事件重复，两者应分开比较。[短背景、512新增单请求组](../single-prefill-new512/README.md)将输出改为64 token，单独保存。[Phase12](../../phase12/README.md)将每波扩展为四并发，[Phase11](../../phase11/README.md)与 [Phase13实验二](../../phase13/experiment2-compute/README.md)分别研究资源时间线和算力效率。
+
+[完整密集扫描报告](../../../../docs/TWO_NODE_PHASE10_DENSE.md)记录恢复过程、全部配置与验收。

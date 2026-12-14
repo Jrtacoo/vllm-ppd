@@ -1,5 +1,7 @@
 # Phase9扩展：32K输入，P热缓存与D冷缓存
 
+[返回 Phase9](../README.md) · [全部阶段](../../README.md)
+
 精确32,768输入tokens，固定输出1token，纯串行PD。P保留前缀缓存，D明确关闭本地前缀缓存。每次真实发送并接收28层、1,879,048,192bytes（1.75GiB）KV。
 
 Socket→RoCE→RoCE→Socket共4次独立部署，每块5次正式请求；每协议10次，共20次，全部成功。每次部署另外保留1次冷预热和1次热预热，共8次，不纳入正式统计。每个请求正文完全相同。
@@ -42,3 +44,11 @@ python generate.py --from-snapshot
 依赖见`requirements.txt`。原始请求、完整SSE、事件时间戳、日志、metrics、调度记录、失败启动记录和all-requests.csv均位于`artifacts/two-node-phase9-kv-transport-evidence/extension-hot32k/`；CSV含全部28次请求，以kind区分formal与warmup。
 
 [完整阶段报告](../../../../docs/TWO_NODE_PHASE9_HOT32K.md)。没有提交或推送Git。
+
+## 分层计时与单token输出
+
+图二的接收跨度是从第一层PUT元数据到最后一层同步接收完成的连续墙钟区间，层间等待也包含其中。图三、四分别把28层发送、接收同步调用耗时相加，只累计各自调用范围。四张图采用不同边界，不能将它们相加作为阶段分解。
+
+本组D端仍会对远端加载后的末尾1个输入token执行前向，产生唯一输出token。输出长度为1时，不会再对这个输出token执行下一轮decode前向。P端受缓存块对齐和末尾重算规则影响，仍计算16 token。端到端较接收跨度多约296～297 ms的部分尚未分解为互斥阶段。
+
+[Phase12链路吞吐](../../phase12/01-network/README.md)独立测量TCP/RoCE的完成载荷速率，适合补充解释相同100 Gb/s物理链路下的实际吞吐差异。
