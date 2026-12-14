@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="700" viewBox="0 0 1220 700" role="img" aria-label="Optimistic compute-only time bound">
+<rect x="0.00" y="0.00" width="1220.00" height="700.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="0"/>
+<rect x="28.00" y="26.00" width="1164.00" height="648.00" rx="18" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="60" y="73" font-family="Inter,Arial,sans-serif" font-size="25" fill="#16283D" font-weight="700" text-anchor="start">Optimistic compute-only time bound</text>
+<text x="60" y="101" font-family="Inter,Arial,sans-serif" font-size="13" fill="#5F7185" font-weight="400" text-anchor="start">Replace measured BF16 Tensor-kernel time with NCU sustained peak; hold other work and gaps fixed</text>
+<rect x="60.00" y="122.00" width="15.00" height="15.00" rx="3" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<text x="82" y="135" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="400" text-anchor="start">Ideal BF16 compute</text>
+<rect x="305.00" y="122.00" width="15.00" height="15.00" rx="3" fill="#F5B85B" stroke="none" stroke-width="0"/>
+<text x="327" y="135" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="400" text-anchor="start">Potential saving</text>
+<rect x="550.00" y="122.00" width="15.00" height="15.00" rx="3" fill="#8C7BC3" stroke="none" stroke-width="0"/>
+<text x="572" y="135" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="400" text-anchor="start">Other kernels</text>
+<rect x="795.00" y="122.00" width="15.00" height="15.00" rx="3" fill="#91A4B8" stroke="none" stroke-width="0"/>
+<text x="817" y="135" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="400" text-anchor="start">Kernel gaps / outside body</text>
+<rect x="60.00" y="160.00" width="536.00" height="461.00" rx="13" fill="#F8FAFD" stroke="none" stroke-width="0"/>
+<text x="82" y="192" font-family="Inter,Arial,sans-serif" font-size="15" fill="#263548" font-weight="700" text-anchor="start">BACKGROUND BATCH = 10</text>
+<line x1="85.0" y1="214" x2="85.0" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="85.0" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">0</text>
+<line x1="191.8181818181818" y1="214" x2="191.8181818181818" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="191.8181818181818" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">50</text>
+<line x1="298.6363636363636" y1="214" x2="298.6363636363636" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="298.6363636363636" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">100</text>
+<line x1="405.45454545454544" y1="214" x2="405.45454545454544" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="405.45454545454544" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">150</text>
+<line x1="512.2727272727273" y1="214" x2="512.2727272727273" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="512.2727272727273" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">200</text>
+<text x="85" y="232" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Decode</text>
+<text x="555" y="232" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="600" text-anchor="end">17.3 ms  ·  ≤5.10×</text>
+<rect x="85.00" y="244.00" width="1.63" height="23.00" rx="4" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<rect x="86.63" y="244.00" width="29.74" height="23.00" rx="0" fill="#F5B85B" stroke="none" stroke-width="0"/>
+<rect x="116.37" y="244.00" width="1.18" height="23.00" rx="0" fill="#8C7BC3" stroke="none" stroke-width="0"/>
+<rect x="117.55" y="244.00" width="4.44" height="23.00" rx="0" fill="#91A4B8" stroke="none" stroke-width="0"/>
+<text x="85" y="319" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Append</text>
+<text x="555" y="319" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="600" text-anchor="end">24.8 ms  ·  ≤2.02×</text>
+<rect x="85.00" y="331.00" width="20.09" height="23.00" rx="4" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<rect x="105.09" y="331.00" width="26.72" height="23.00" rx="0" fill="#F5B85B" stroke="none" stroke-width="0"/>
+<rect x="131.81" y="331.00" width="1.65" height="23.00" rx="0" fill="#8C7BC3" stroke="none" stroke-width="0"/>
+<rect x="133.47" y="331.00" width="4.46" height="23.00" rx="0" fill="#91A4B8" stroke="none" stroke-width="0"/>
+<text x="85" y="406" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Full · chunk 1</text>
+<text x="555" y="406" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="600" text-anchor="end">189.5 ms  ·  ≤1.78×</text>
+<rect x="85.00" y="418.00" width="203.16" height="23.00" rx="4" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<rect x="288.16" y="418.00" width="177.00" height="23.00" rx="0" fill="#F5B85B" stroke="none" stroke-width="0"/>
+<rect x="465.16" y="418.00" width="20.74" height="23.00" rx="0" fill="#8C7BC3" stroke="none" stroke-width="0"/>
+<rect x="485.90" y="418.00" width="3.98" height="23.00" rx="0" fill="#91A4B8" stroke="none" stroke-width="0"/>
+<text x="85" y="493" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Full · chunk 2</text>
+<text x="555" y="493" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="600" text-anchor="end">25.1 ms  ·  ≤2.02×</text>
+<rect x="85.00" y="505.00" width="20.40" height="23.00" rx="4" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<rect x="105.40" y="505.00" width="27.12" height="23.00" rx="0" fill="#F5B85B" stroke="none" stroke-width="0"/>
+<rect x="132.52" y="505.00" width="1.68" height="23.00" rx="0" fill="#8C7BC3" stroke="none" stroke-width="0"/>
+<rect x="134.20" y="505.00" width="4.52" height="23.00" rx="0" fill="#91A4B8" stroke="none" stroke-width="0"/>
+<rect x="624.00" y="160.00" width="536.00" height="461.00" rx="13" fill="#F8FAFD" stroke="none" stroke-width="0"/>
+<text x="646" y="192" font-family="Inter,Arial,sans-serif" font-size="15" fill="#263548" font-weight="700" text-anchor="start">BACKGROUND BATCH = 250</text>
+<line x1="649.0" y1="214" x2="649.0" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="649.0" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">0</text>
+<line x1="739.3846153846154" y1="214" x2="739.3846153846154" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="739.3846153846154" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">50</text>
+<line x1="829.7692307692307" y1="214" x2="829.7692307692307" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="829.7692307692307" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">100</text>
+<line x1="920.1538461538462" y1="214" x2="920.1538461538462" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="920.1538461538462" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">150</text>
+<line x1="1010.5384615384615" y1="214" x2="1010.5384615384615" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1010.5384615384615" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">200</text>
+<line x1="1100.923076923077" y1="214" x2="1100.923076923077" y2="575" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1100.923076923077" y="602" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">250</text>
+<text x="649" y="232" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Decode</text>
+<text x="1119" y="232" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="600" text-anchor="end">34.7 ms  ·  ≤2.04×</text>
+<rect x="649.00" y="244.00" width="23.07" height="23.00" rx="4" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<rect x="672.07" y="244.00" width="32.01" height="23.00" rx="0" fill="#F5B85B" stroke="none" stroke-width="0"/>
+<rect x="704.08" y="244.00" width="2.20" height="23.00" rx="0" fill="#8C7BC3" stroke="none" stroke-width="0"/>
+<rect x="706.28" y="244.00" width="5.41" height="23.00" rx="0" fill="#91A4B8" stroke="none" stroke-width="0"/>
+<text x="649" y="319" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Append</text>
+<text x="1119" y="319" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="600" text-anchor="end">64.7 ms  ·  ≤2.13×</text>
+<rect x="649.00" y="331.00" width="47.26" height="23.00" rx="4" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<rect x="696.26" y="331.00" width="61.98" height="23.00" rx="0" fill="#F5B85B" stroke="none" stroke-width="0"/>
+<rect x="758.25" y="331.00" width="2.42" height="23.00" rx="0" fill="#8C7BC3" stroke="none" stroke-width="0"/>
+<rect x="760.67" y="331.00" width="5.24" height="23.00" rx="0" fill="#91A4B8" stroke="none" stroke-width="0"/>
+<text x="649" y="406" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Full · chunk 1</text>
+<text x="1119" y="406" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="600" text-anchor="end">224.6 ms  ·  ≤1.96×</text>
+<rect x="649.00" y="418.00" width="186.35" height="23.00" rx="4" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<rect x="835.35" y="418.00" width="198.42" height="23.00" rx="0" fill="#F5B85B" stroke="none" stroke-width="0"/>
+<rect x="1033.77" y="418.00" width="16.31" height="23.00" rx="0" fill="#8C7BC3" stroke="none" stroke-width="0"/>
+<rect x="1050.08" y="418.00" width="4.95" height="23.00" rx="0" fill="#91A4B8" stroke="none" stroke-width="0"/>
+<text x="649" y="493" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Full · chunk 2</text>
+<text x="1119" y="493" font-family="Inter,Arial,sans-serif" font-size="13" fill="#526579" font-weight="600" text-anchor="end">93.6 ms  ·  ≤2.14×</text>
+<rect x="649.00" y="505.00" width="69.34" height="23.00" rx="4" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<rect x="718.34" y="505.00" width="90.20" height="23.00" rx="0" fill="#F5B85B" stroke="none" stroke-width="0"/>
+<rect x="808.54" y="505.00" width="4.14" height="23.00" rx="0" fill="#8C7BC3" stroke="none" stroke-width="0"/>
+<rect x="812.68" y="505.00" width="5.49" height="23.00" rx="0" fill="#91A4B8" stroke="none" stroke-width="0"/>
+<line x1="60" y1="645" x2="1160" y2="645" stroke="#E4EAF0" stroke-width="1"/>
+<text x="60" y="671" font-family="Inter,Arial,sans-serif" font-size="12" fill="#63758A" font-weight="400" text-anchor="start">Upper bound assumes all unused BF16 Tensor capacity can be filled; memory and launch constraints may prevent this.</text>
+</svg>

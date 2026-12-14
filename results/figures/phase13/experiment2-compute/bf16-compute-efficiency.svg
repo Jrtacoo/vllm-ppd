@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="656" viewBox="0 0 1220 656" role="img" aria-label="BF16 Tensor compute in selected forwards">
+<rect x="0.00" y="0.00" width="1220.00" height="656.00" rx="0" fill="#F5F8FB" stroke="none" stroke-width="0"/>
+<rect x="28.00" y="26.00" width="1164.00" height="604.00" rx="18" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="60" y="73" font-family="Inter,Arial,sans-serif" font-size="25" fill="#16283D" font-weight="700" text-anchor="start">BF16 Tensor compute in selected forwards</text>
+<text x="60" y="101" font-family="Inter,Arial,sans-serif" font-size="13" fill="#5F7185" font-weight="400" text-anchor="start">NCU arithmetic counts + matched Phase11 normal execution times  |  3 captures per condition</text>
+<rect x="60.00" y="124.00" width="536.00" height="443.00" rx="13" fill="#F8FAFD" stroke="none" stroke-width="0"/>
+<rect x="624.00" y="124.00" width="536.00" height="443.00" rx="13" fill="#F8FAFD" stroke="none" stroke-width="0"/>
+<text x="82" y="158" font-family="Inter,Arial,sans-serif" font-size="15" fill="#263548" font-weight="700" text-anchor="start">BACKGROUND BATCH = 10</text>
+<line x1="86.0" y1="181" x2="86.0" y2="525" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="86.0" y="549" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">0%</text>
+<line x1="233.6923076923077" y1="181" x2="233.6923076923077" y2="525" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="233.6923076923077" y="549" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">20%</text>
+<line x1="381.3846153846154" y1="181" x2="381.3846153846154" y2="525" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="381.3846153846154" y="549" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">40%</text>
+<line x1="529.0769230769231" y1="181" x2="529.0769230769231" y2="525" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="529.0769230769231" y="549" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">60%</text>
+<text x="86" y="203" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Decode</text>
+<rect x="86.00" y="215.00" width="480.00" height="15.00" rx="7" fill="#E8EDF2" stroke="none" stroke-width="0"/>
+<rect x="86.00" y="215.00" width="38.52" height="15.00" rx="7" fill="#4E79A7" stroke="none" stroke-width="0"/>
+<text x="566" y="208" font-family="Inter,Arial,sans-serif" font-size="16" fill="#4E79A7" font-weight="700" text-anchor="end">5.2%</text>
+<circle cx="124.41" cy="222.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="124.54" cy="222.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="124.52" cy="222.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<text x="86" y="249" font-family="Inter,Arial,sans-serif" font-size="12" fill="#728195" font-weight="400" text-anchor="start">15.2 TFLOP/s during BF16 Tensor kernels</text>
+<text x="86" y="286" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Append</text>
+<rect x="86.00" y="298.00" width="480.00" height="15.00" rx="7" fill="#E8EDF2" stroke="none" stroke-width="0"/>
+<rect x="86.00" y="298.00" width="320.43" height="15.00" rx="7" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<text x="566" y="291" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2A9D8F" font-weight="700" text-anchor="end">43.4%</text>
+<circle cx="406.68" cy="305.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="406.43" cy="305.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="402.91" cy="305.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<text x="86" y="332" font-family="Inter,Arial,sans-serif" font-size="12" fill="#728195" font-weight="400" text-anchor="start">125.5 TFLOP/s during BF16 Tensor kernels</text>
+<text x="86" y="369" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Full · chunk 1</text>
+<rect x="86.00" y="381.00" width="480.00" height="15.00" rx="7" fill="#E8EDF2" stroke="none" stroke-width="0"/>
+<rect x="86.00" y="381.00" width="394.64" height="15.00" rx="7" fill="#E58B35" stroke="none" stroke-width="0"/>
+<text x="566" y="374" font-family="Inter,Arial,sans-serif" font-size="16" fill="#E58B35" font-weight="700" text-anchor="end">53.4%</text>
+<circle cx="480.64" cy="388.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="479.78" cy="388.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="485.26" cy="388.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<text x="86" y="415" font-family="Inter,Arial,sans-serif" font-size="12" fill="#728195" font-weight="400" text-anchor="start">155.8 TFLOP/s during BF16 Tensor kernels</text>
+<text x="86" y="452" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Full · chunk 2</text>
+<rect x="86.00" y="464.00" width="480.00" height="15.00" rx="7" fill="#E8EDF2" stroke="none" stroke-width="0"/>
+<rect x="86.00" y="464.00" width="317.90" height="15.00" rx="7" fill="#BA76A6" stroke="none" stroke-width="0"/>
+<text x="566" y="457" font-family="Inter,Arial,sans-serif" font-size="16" fill="#BA76A6" font-weight="700" text-anchor="end">43.0%</text>
+<circle cx="402.98" cy="471.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="404.35" cy="471.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="403.90" cy="471.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<text x="86" y="498" font-family="Inter,Arial,sans-serif" font-size="12" fill="#728195" font-weight="400" text-anchor="start">124.6 TFLOP/s during BF16 Tensor kernels</text>
+<text x="646" y="158" font-family="Inter,Arial,sans-serif" font-size="15" fill="#263548" font-weight="700" text-anchor="start">BACKGROUND BATCH = 250</text>
+<line x1="650.0" y1="181" x2="650.0" y2="525" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="650.0" y="549" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">0%</text>
+<line x1="797.6923076923077" y1="181" x2="797.6923076923077" y2="525" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="797.6923076923077" y="549" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">20%</text>
+<line x1="945.3846153846155" y1="181" x2="945.3846153846155" y2="525" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="945.3846153846155" y="549" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">40%</text>
+<line x1="1093.076923076923" y1="181" x2="1093.076923076923" y2="525" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="1093.076923076923" y="549" font-family="Inter,Arial,sans-serif" font-size="12" fill="#718295" font-weight="400" text-anchor="middle">60%</text>
+<text x="650" y="203" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Decode</text>
+<rect x="650.00" y="215.00" width="480.00" height="15.00" rx="7" fill="#E8EDF2" stroke="none" stroke-width="0"/>
+<rect x="650.00" y="215.00" width="309.25" height="15.00" rx="7" fill="#4E79A7" stroke="none" stroke-width="0"/>
+<text x="1130" y="208" font-family="Inter,Arial,sans-serif" font-size="16" fill="#4E79A7" font-weight="700" text-anchor="end">41.9%</text>
+<circle cx="959.56" cy="222.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="959.25" cy="222.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="956.24" cy="222.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<text x="650" y="249" font-family="Inter,Arial,sans-serif" font-size="12" fill="#728195" font-weight="400" text-anchor="start">121.2 TFLOP/s during BF16 Tensor kernels</text>
+<text x="650" y="286" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Append</text>
+<rect x="650.00" y="298.00" width="480.00" height="15.00" rx="7" fill="#E8EDF2" stroke="none" stroke-width="0"/>
+<rect x="650.00" y="298.00" width="319.48" height="15.00" rx="7" fill="#2A9D8F" stroke="none" stroke-width="0"/>
+<text x="1130" y="291" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2A9D8F" font-weight="700" text-anchor="end">43.3%</text>
+<circle cx="974.03" cy="305.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="969.48" cy="305.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="967.19" cy="305.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<text x="650" y="332" font-family="Inter,Arial,sans-serif" font-size="12" fill="#728195" font-weight="400" text-anchor="start">125.6 TFLOP/s during BF16 Tensor kernels</text>
+<text x="650" y="369" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Full · chunk 1</text>
+<rect x="650.00" y="381.00" width="480.00" height="15.00" rx="7" fill="#E8EDF2" stroke="none" stroke-width="0"/>
+<rect x="650.00" y="381.00" width="357.65" height="15.00" rx="7" fill="#E58B35" stroke="none" stroke-width="0"/>
+<text x="1130" y="374" font-family="Inter,Arial,sans-serif" font-size="16" fill="#E58B35" font-weight="700" text-anchor="end">48.4%</text>
+<circle cx="1013.36" cy="388.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="1004.88" cy="388.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="1007.65" cy="388.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<text x="650" y="415" font-family="Inter,Arial,sans-serif" font-size="12" fill="#728195" font-weight="400" text-anchor="start">140.6 TFLOP/s during BF16 Tensor kernels</text>
+<text x="650" y="452" font-family="Inter,Arial,sans-serif" font-size="15" fill="#25384C" font-weight="600" text-anchor="start">Full · chunk 2</text>
+<rect x="650.00" y="464.00" width="480.00" height="15.00" rx="7" fill="#E8EDF2" stroke="none" stroke-width="0"/>
+<rect x="650.00" y="464.00" width="320.96" height="15.00" rx="7" fill="#BA76A6" stroke="none" stroke-width="0"/>
+<text x="1130" y="457" font-family="Inter,Arial,sans-serif" font-size="16" fill="#BA76A6" font-weight="700" text-anchor="end">43.5%</text>
+<circle cx="976.88" cy="471.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="969.34" cy="471.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<circle cx="970.96" cy="471.50" r="3" fill="#FFFFFF" stroke="#1C3145" stroke-width="1.1"/>
+<text x="650" y="498" font-family="Inter,Arial,sans-serif" font-size="12" fill="#728195" font-weight="400" text-anchor="start">126.2 TFLOP/s during BF16 Tensor kernels</text>
+<line x1="60" y1="588" x2="1160" y2="588" stroke="#E4EAF0" stroke-width="1"/>
+<text x="60" y="614" font-family="Inter,Arial,sans-serif" font-size="12" fill="#63758A" font-weight="400" text-anchor="start">Efficiency = ideal BF16 Tensor time / measured Tensor-kernel time.</text>
+<text x="60" y="634" font-family="Inter,Arial,sans-serif" font-size="12" fill="#63758A" font-weight="400" text-anchor="start">NCU sustained BF16 reference: ~290 TFLOP/s median. Dots show the three matched repeats.</text>
+</svg>
