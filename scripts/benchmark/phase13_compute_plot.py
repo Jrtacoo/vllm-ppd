@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Draw Phase13 E2 vector figures from verified analysis tables (stdlib only)."""
+import argparse
 import csv
 from html import escape
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 DATA=ROOT/'artifacts/phase13-experiment2-compute/analysis'
-OUT=ROOT/'results/figures/phase13/experiment2-compute'
+OUT=ROOT/'results/figures/phase13/experiment2-compute/original-compute'
 CASES=[('decode_only','Decode','#4E79A7'),('append_prefill','Append','#2A9D8F'),
        ('full_chunk_1','Full · chunk 1','#E58B35'),('full_chunk_2','Full · chunk 2','#BA76A6')]
 
@@ -103,8 +104,11 @@ def plot_bound(forwards):
 
 
 def main():
-    assert not OUT.exists()
-    OUT.mkdir(parents=True)
+    global OUT
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir',type=Path,default=OUT)
+    OUT=parser.parse_args().output_dir
+    OUT.mkdir(parents=True,exist_ok=True)
     rows=load('condition-summary.csv')
     forwards=load('forward-summary.csv')
     plot_efficiency(rows,forwards)

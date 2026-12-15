@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "forwards": 24,
+  "kernels": 7464,
+  "positive_tensor_kernels": 3360,
+  "repeats": [
+    1,
+    2,
+    3
+  ],
+  "batches": [
+    10,
+    250
+  ],
+  "raw_values_exactly_matched": true,
+  "layer_sequences_checked": true,
+  "plotted_repeat": 3,
+  "zoom_layer": 14,
+  "plots": [
+    "layer-aligned-b10",
+    "layer-aligned-b250"
+  ],
+  "formats": [
+    "png",
+    "svg",
+    "pdf"
+  ],
+  "direct_metric_only": true,
+  "nsys_duration_used": false,
+  "image_formats_verified": true,
+  "visual_review_completed": true,
+  "offline_snapshot_redraw_passed": true,
+  "source_hashes_verified": true,
+  "original_svg_byte_identity_verified": true,
+  "original_svg_sha256": {
+    "bf16-compute-efficiency.svg": "2e3f5832d7626f83c2aec8a66f5bdfdf7bc174d85028c5cf371c5f61c8f91f3a",
+    "compute-time-upper-bound.svg": "74fc288c39e022721fa32c02ba13e19212a60e0123ade5ac0b0e80ca116a3be2"
+  },
+  "standalone_redraw_verified": true
+}

@@ -1,6 +1,6 @@
 # 各阶段实验结果图
 
-截至 2026-12-14，Phase1～12 已有阶段验收记录，Phase13 仅实验二完成，实验一和实验三尚未开展。这里从 Phase7 开始保存结果图，包含实验变体、绘图数据快照及说明。各实验使用 RTX 4090 / Qwen2.5-7B-Instruct，属于论文的硬件适配实验。
+截至 2026-12-15，Phase1～12 已有阶段验收记录，Phase13 仅实验二完成，实验一和实验三尚未开展。这里从 Phase7 开始保存结果图，包含实验变体、绘图数据快照及说明。各实验使用 RTX 4090 / Qwen2.5-7B-Instruct，属于论文的硬件适配实验。
 
 ## 阶段索引
 
@@ -14,7 +14,7 @@
 | [Phase10](phase10/README.md) | 随背景工作量增加干扰次数 | 原六点、10～250 全整数密集扫描、每波一条的新配置补充 |
 | [Phase11](phase11/README.md) | SM 活跃率、显存带宽时间线及逐层 kernel 分析 | 整段采样、前向放大、28 层对齐及启动间隙分析 |
 | [Phase12](phase12/README.md) | 链路吞吐、每波四并发干扰、token budget 拆分 | 三个主实验，以及六档视图、256/512 新增 token 补充 |
-| [Phase13](phase13/README.md) | BF16 Tensor 算力效率与计算优化上界 | 仅[实验二](phase13/experiment2-compute/README.md)完成，两张 SVG |
+| [Phase13](phase13/README.md) | BF16 Tensor 算力效率与计算优化上界 | 仅[实验二](phase13/experiment2-compute/README.md)完成，含两张NCU逐层图与原版两张SVG |
 
 Phase1～6 未在这里另设结果图目录，原始结果及验收见相应阶段报告。
 
@@ -40,6 +40,6 @@ Phase1～6 未在这里另设结果图目录，原始结果及验收见相应阶
 
 ## 数据保存与重画
 
-大多数阶段提供 PNG、SVG、PDF，以及 `plot-data.json` 和相应绘图入口。Phase13 实验二当前提供 SVG，计算表在 `artifacts/phase13-experiment2-compute/analysis/`，没有同目录 `plot-data.json`。各阶段 README 给出实际依赖和入口，不应对所有目录套用同一个重画命令。
+大多数阶段提供 PNG、SVG、PDF，以及 `plot-data.json` 和相应绘图入口。Phase13 实验二的NCU逐层图提供PNG/SVG/PDF、绘图快照与脚本，原版两张SVG保存在其 `original-compute/` 子目录，原版计算表在 `artifacts/phase13-experiment2-compute/analysis/`。各阶段 README 给出实际依赖和入口，不应对所有目录套用同一个重画命令。
 
 原始请求、SSE、服务日志、失败记录、调度轨迹和 profiler 报告保存在项目 `artifacts/`，按现有 Git 规则忽略。结果图、README、允许公开的数据快照和绘图代码由 Git 跟踪。部分旧绘图入口会生成 README，重画时需核对其文档输出，避免丢失后续补充说明。

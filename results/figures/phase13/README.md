@@ -2,7 +2,7 @@
 
 [返回全部阶段](../README.md)
 
-截至2026-12-14，仅实验二完成，当前按用户要求暂停。实验一和实验三尚未开展。
+截至2026-12-15，实验二及其NCU直接利用率补充绘图已完成，当前按用户要求暂停。实验一和实验三尚未开展。
 
 | 实验 | 目标 | 状态与入口 |
 |---|---|---|
@@ -12,15 +12,23 @@
 
 实验二使用dcn9单张RTX4090、Qwen2.5-7B BF16、eager，背景batch10/250，三场景各3次，共18个成功trial。NCU采集24个目标前向的BF16 Tensor算术计数，并与历史Phase11正常NSYS记录匹配，共7464个kernel。
 
-## 已完成图表
+## 最新结果
+
+[实验二结果入口](experiment2-compute/README.md)包含新版逐层图及原版归档。
 
 | 图 | 内容 |
 |---|---|
-| [bf16-compute-efficiency.svg](experiment2-compute/bf16-compute-efficiency.svg) | Decode、Append及Full两个chunk的Tensor算力效率与吞吐 |
-| [compute-time-upper-bound.svg](experiment2-compute/compute-time-upper-bound.svg) | 正常前向时间构成，以及将Tensor运算压到NCU参考峰值的乐观上界 |
+| [NCU逐层图 batch10](experiment2-compute/ncu-layer-analysis/layer-aligned-b10.png) | NCU直接BF16 Tensor百分比，28层全貌及第14层放大 |
+| [NCU逐层图 batch250](experiment2-compute/ncu-layer-analysis/layer-aligned-b250.png) | 相同布局与统计口径，提供PNG/SVG/PDF |
+| [原版效率图](experiment2-compute/original-compute/bf16-compute-efficiency.svg) | NCU计数结合独立NSYS时长的估算值 |
+| [原版上界图](experiment2-compute/original-compute/compute-time-upper-bound.svg) | 正常时间与理想计算假设下的乐观加速上界 |
 
-当前只有SVG格式。小batch Decode计算效率约5.2%，batch250约41.9%。Full两块合计的乐观加速上界分别约1.80倍、2.01倍。具体口径和限制见实验二说明。
+[新版说明](experiment2-compute/ncu-layer-analysis/README.md)给出完整口径与重画方法。[原版说明](experiment2-compute/original-compute/README.md)保留最初结果。旧两张SVG已移至新版结果下的original-compute子目录，内容未改变。
 
-NCU指标按kernel记录平均算术吞吐，NSYS提供正常时间线。当前证据尚未给出kernel内部连续时间片的FLOP/s，也未隔离算子内部波谷的根因。算力上界保留其他kernel及间隙，实际可达收益仍需针对瓶颈验证。
+新版仅使用NCU百分比与kernel时长，按执行顺序累加横轴，层和算子映射沿用Phase11核验结果。三次中位的Tensor-kernel利用率为batch10 Decode5.18%、Append40.74%，batch250 Decode40.76%、Append39.99%。图固定展示第3次重复，不能把它当作三次中位曲线。
+
+NCU数据的粒度为单kernel平均值，当前没有kernel内部连续FLOP/s，也未确定波谷根因。灰条表示没有该BF16 Tensor路径的运算，不代表GPU空闲。横轴不含kernel之间的间隙，须按图注阅读。
+
+[原绘图计划](../../../docs/PHASE13_EXPERIMENT2_NCU_PLOT_PLAN.md)已完成，本轮没有追加推理。
 
 证据位于 `artifacts/phase13-experiment2-compute/`，包含原始NCU报告、请求/SSE、失败先导、匹配表和验收。实验二完成后的资料已同步dcn9。

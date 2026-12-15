@@ -43,7 +43,11 @@ batch=10 的 Append 在 Phase11 第 1 次正常运行记录有约 36.7 ms 的模
 
 - 原始 NCU 报告、每请求请求体/SSE/响应、worker 捕获记录及失败试运行：`artifacts/phase13-experiment2-compute/runtime/`。
 - 逐 kernel 对齐表、每前向和每条件汇总、验收结果：`artifacts/phase13-experiment2-compute/analysis/`。
-- 计算效率图：`results/figures/phase13/experiment2-compute/bf16-compute-efficiency.svg`。
-- 时间构成及上界图：`results/figures/phase13/experiment2-compute/compute-time-upper-bound.svg`。
+- 计算效率图：`results/figures/phase13/experiment2-compute/original-compute/bf16-compute-efficiency.svg`。
+- 时间构成及上界图：`results/figures/phase13/experiment2-compute/original-compute/compute-time-upper-bound.svg`。
 
 限制：这是 BF16 Tensor 运算路径的 kernel 级平均吞吐测量；没有测得连续时间片的真实 FLOP/s。理想峰值估算默认每个相关 kernel 都可按峰值完成运算，不能说明这些时间在真实服务中可被消除。模型层内部波谷与等待原因留给 Phase13 实验三分析。
+
+## 2026-12-15 NCU直接利用率补充
+
+已用相同原始数据生成 [batch10与250逐层图](../results/figures/phase13/experiment2-compute/ncu-layer-analysis/README.md)。新版直接使用NCU持续峰值百分比，横轴累计NCU kernel时长，不使用本报告原版的NSYS时长修正。第3次重复的28层与第14层细节同时展示，另保存三次统计。原版两张SVG已归档到结果入口下的 [original-compute](../results/figures/phase13/experiment2-compute/original-compute/README.md)，原图内容和本报告原统计值保留。
