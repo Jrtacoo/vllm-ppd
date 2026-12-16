@@ -51,3 +51,14 @@ batch=10 的 Append 在 Phase11 第 1 次正常运行记录有约 36.7 ms 的模
 ## 2026-12-15 NCU直接利用率补充
 
 已用相同原始数据生成 [batch10与250逐层图](../results/figures/phase13/experiment2-compute/ncu-layer-analysis/README.md)。新版直接使用NCU持续峰值百分比，横轴累计NCU kernel时长，不使用本报告原版的NSYS时长修正。第3次重复的28层与第14层细节同时展示，另保存三次统计。原版两张SVG已归档到结果入口下的 [original-compute](../results/figures/phase13/experiment2-compute/original-compute/README.md)，原图内容和本报告原统计值保留。
+
+
+## 2026-12-16 GPU活动时间线补充
+
+为观察一整个模型前向中的多类硬件活动，对 batch=10、250 的 Decode only、Append、Full 三场景各采集一次。每个 trial 开始前重置前缀缓存，背景仍为每条独立256历史+32新增、输出128；干扰仍为独立2048历史+128新增、输出1。Full Prefill跨两次调度，分成两个捕获区间。因此共6个成功trial、8个GPU前向捕获。vLLM、调度上限、模型和eager配置沿用实验二。
+
+实验开始时曾尝试使用NCU PM Sampling section，但NCU进入kernel replay后终止了在线服务。试跑请求与报告完整保留在 `artifacts/phase13-experiment2-resource-timeseries/runtime/client/formal/` 与 `runtime/ncu/`，没有用于正式图。正式采集沿用Phase11的Nsight Systems GPU Metrics方式，在cudaProfiler API范围内捕获每个目标前向，采样频率10 kHz，周期约100 μs，未进行kernel replay。
+
+本次指标为SM Issue、Tensor Active、Compute Warps in Flight Throughput、SMs Active、DRAM Read Bandwidth和DRAM Write Bandwidth。这些是独立硬件活动/吞吐计数，不能相加为GPU总算力利用率。当前AD10x metric set没有L2带宽或逐精度FLOP/s时间序列。详细定义、两张图、数据快照、验收摘要和重画脚本见[GPU时间线结果目录](../results/figures/phase13/experiment2-compute/resource-timeseries/README.md)。
+
+每个条件只有一次捕获。报告按cudaProfiler API范围与worker记录对应，Full的两个chunk分别呈现。原有 `alltoallv_perf` 进程未被停止。采集前后的 `nvidia-smi dmon` GPU、SM和显存活动均为0%，但per-GPU指标无法按进程拆分，因此不能完全排除采集窗口的其他上下文影响。原始请求、SSE、NSYS报告、SQLite、worker捕获和失败试跑均保存在 `artifacts/phase13-experiment2-resource-timeseries/`。

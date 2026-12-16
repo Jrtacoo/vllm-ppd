@@ -26,3 +26,8 @@ experiment2-compute/
 [原版说明](original-compute/README.md)、[原版效率图](original-compute/bf16-compute-efficiency.svg)、[原版时间上界图](original-compute/compute-time-upper-bound.svg)均已归档。两张原SVG内容保持不变。原版依赖独立NSYS时长估算，新版的利用率与横轴仅使用NCU数据，层号和算子标签沿用已核验的Phase11映射。
 
 [完整采集报告](../../../../docs/PHASE13_EXPERIMENT2_COMPUTE.md)保留最初采集配置与原版数值，[绘图计划及完成记录](../../../../docs/PHASE13_EXPERIMENT2_NCU_PLOT_PLAN.md)记录本次补充。原始证据仍位于 `artifacts/phase13-experiment2-compute/`。
+
+
+## GPU 活动时间线补充
+
+2026-12-16 完成六项 Nsight Systems 时间线指标采集，覆盖 batch=10/250 的 Decode only、Append、Full。每种情况一次采集，Full 分成两个调度 chunk，共8个捕获前向。结果图、口径、快照和重画方式见[六项GPU时间线结果](resource-timeseries/README.md)。这组图采用100 μs硬件采样，衡量SM Issue、Tensor Active、Compute Warps、SM Active和DRAM读写活动。它补充了NCU的BF16 Tensor kernel平均值，但仍不代表GPU总算力利用率。

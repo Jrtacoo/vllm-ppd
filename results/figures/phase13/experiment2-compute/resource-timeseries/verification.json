@@ -1,0 +1,914 @@
+{
+  "passed": true,
+  "method": "Nsight Systems 10 kHz metric sampling, no kernel replay",
+  "requested_metrics": [
+    "SM Issue [Throughput %]",
+    "Tensor Active [Throughput %]",
+    "Compute Warps in Flight [Throughput %]",
+    "SMs Active [Throughput %]",
+    "DRAM Read Bandwidth [Throughput %]",
+    "DRAM Write Bandwidth [Throughput %]"
+  ],
+  "capture_count": 8,
+  "forward_captures": [
+    {
+      "report": "phase13-e2-resource.1.sqlite",
+      "trial": "phase13-e2-resource-nsys-b10-r1-single-append_prefill",
+      "batch": 10,
+      "scenario": "append_prefill",
+      "chunk": 1,
+      "sample_count": 1047,
+      "median_interval_ns": 100000,
+      "max_interval_ns": 100001,
+      "kernel_count": 311,
+      "kernel_span_ms": 37.253381,
+      "kernel_busy_sum_ms": 23.056561,
+      "coverage": 1.0,
+      "diagnostics": [
+        [
+          -249872403108,
+          1,
+          "Process was launched by the profiler, see /tmp/nvidia/nsight_systems/quadd_session_1025/streams/pid_34_stdout.log and stderr.log for program output"
+        ],
+        [
+          -249537174188,
+          1,
+          "Common injection library initialized successfully."
+        ],
+        [
+          -178290236122,
+          1,
+          "Common injection library initialized successfully."
+        ],
+        [
+          -178288313014,
+          1,
+          "Common injection library initialized successfully."
+        ],
+        [
+          -170093723779,
+          1,
+          "Buffers holding CUDA trace data will be flushed on CudaProfilerStop() call. See --flush-on-cudaprofilerstop to control this behavior."
+        ],
+        [
+          -169903475107,
+          1,
+          "Loaded CUPTI library: /usr/local/cuda-12.9/nsight-systems-2025.1.3/target-linux-x64/libcupti.so.12.9"
+        ],
+        [
+          -169903463664,
+          2,
+          "Installed CUDA driver version (13.0) is not supported by this build of Nsight Systems. CUDA trace will be collected using libraries for driver version 12.9"
+        ],
+        [
+          -169705063469,
+          1,
+          "Enabling trace for device graph launch"
+        ],
+        [
+          -169705045544,
+          1,
+          "CUDA injection initialized successfully."
+        ],
+        [
+          -32081220165,
+          1,
+          "NVTX injection initialized successfully."
+        ],
+        [
+          0,
+          1,
+          "Profiling has started."
+        ],
+        [
+          48697636,
+          1,
+          "Profiling started due to cudaProfilerStart API invoked in the application."
+        ],
+        [
+          102610742,
+          1,
+          "Profiling has stopped."
+        ],
+        [
+          112509540,
+          1,
+          "Number of CUPTI events produced: \t932, CUPTI buffers: 50."
+        ],
+        [
+          139086995,
+          1,
+          "Number of GPU Metrics events collected: \t1048."
+        ],
+        [
+          270945938,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          270954121,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          270956819,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          270959129,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          270961119,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          270965603,
+          1,
+          "Number of NVTX events collected: \t1."
+        ],
+        [
+          270973413,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          270975568,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          270977716,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          270979377,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          270981407,
+          2,
+          "Not all CUDA events might have been collected."
+        ],
+        [
+          270983154,
+          1,
+          "Number of CUDA events collected: \t794."
+        ]
+      ]
+    },
+    {
+      "report": "phase13-e2-resource.2.sqlite",
+      "trial": "phase13-e2-resource-nsys-b10-r1-baseline-decode_only",
+      "batch": 10,
+      "scenario": "decode_only",
+      "chunk": 1,
+      "sample_count": 1013,
+      "median_interval_ns": 100000,
+      "max_interval_ns": 100001,
+      "kernel_count": 367,
+      "kernel_span_ms": 24.583672,
+      "kernel_busy_sum_ms": 15.213303,
+      "coverage": 1.0,
+      "diagnostics": [
+        [
+          -2912705326,
+          1,
+          "Profiling stopped due to cudaProfilerStop API invoked in the application."
+        ],
+        [
+          0,
+          1,
+          "Profiling has started."
+        ],
+        [
+          20306968,
+          1,
+          "Profiling started due to cudaProfilerStart API invoked in the application."
+        ],
+        [
+          59876157,
+          1,
+          "Number of GPU Metrics events collected: \t1014."
+        ],
+        [
+          61166764,
+          1,
+          "Profiling has stopped."
+        ],
+        [
+          67007552,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67014430,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          67017150,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67020975,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          67023003,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67027110,
+          1,
+          "Number of NVTX events collected: \t1."
+        ],
+        [
+          67034883,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          67036772,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          67038877,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          67040596,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          67042404,
+          2,
+          "Not all CUDA events might have been collected."
+        ],
+        [
+          67044399,
+          1,
+          "Number of CUDA events collected: \t875."
+        ],
+        [
+          70992386,
+          1,
+          "Number of CUPTI events produced: \t886, CUPTI buffers: 50."
+        ]
+      ]
+    },
+    {
+      "report": "phase13-e2-resource.3.sqlite",
+      "trial": "phase13-e2-resource-nsys-b10-r1-single-full_prefill",
+      "batch": 10,
+      "scenario": "full_prefill",
+      "chunk": 1,
+      "sample_count": 2447,
+      "median_interval_ns": 100000,
+      "max_interval_ns": 100001,
+      "kernel_count": 283,
+      "kernel_span_ms": 187.913826,
+      "kernel_busy_sum_ms": 186.653406,
+      "coverage": 1.0,
+      "diagnostics": [
+        [
+          -3978286072,
+          1,
+          "Profiling stopped due to cudaProfilerStop API invoked in the application."
+        ],
+        [
+          0,
+          1,
+          "Profiling has started."
+        ],
+        [
+          20074571,
+          1,
+          "Profiling started due to cudaProfilerStart API invoked in the application."
+        ],
+        [
+          62761852,
+          1,
+          "Number of GPU Metrics events collected: \t2448."
+        ],
+        [
+          66753507,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          66757392,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          66758619,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          66760545,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          66761535,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          66763531,
+          1,
+          "Number of NVTX events collected: \t1."
+        ],
+        [
+          66767528,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          66768518,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          66769452,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          66770202,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          66771037,
+          2,
+          "Not all CUDA events might have been collected."
+        ],
+        [
+          66771814,
+          1,
+          "Number of CUDA events collected: \t623."
+        ],
+        [
+          225073323,
+          1,
+          "Profiling has stopped."
+        ],
+        [
+          233905667,
+          1,
+          "Number of CUPTI events produced: \t634, CUPTI buffers: 50."
+        ]
+      ]
+    },
+    {
+      "report": "phase13-e2-resource.4.sqlite",
+      "trial": "phase13-e2-resource-nsys-b10-r1-single-full_prefill",
+      "batch": 10,
+      "scenario": "full_prefill",
+      "chunk": 2,
+      "sample_count": 1015,
+      "median_interval_ns": 100000,
+      "max_interval_ns": 100001,
+      "kernel_count": 311,
+      "kernel_span_ms": 27.41597,
+      "kernel_busy_sum_ms": 23.268466,
+      "coverage": 1.0,
+      "diagnostics": [
+        [
+          -477917352,
+          1,
+          "Profiling stopped due to cudaProfilerStop API invoked in the application."
+        ],
+        [
+          0,
+          1,
+          "Profiling has started."
+        ],
+        [
+          18856523,
+          1,
+          "Profiling started due to cudaProfilerStart API invoked in the application."
+        ],
+        [
+          59993449,
+          1,
+          "Number of GPU Metrics events collected: \t1016."
+        ],
+        [
+          65414259,
+          1,
+          "Profiling has stopped."
+        ],
+        [
+          66877778,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          66884728,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          66887254,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          66890877,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          66892653,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          66896811,
+          1,
+          "Number of NVTX events collected: \t1."
+        ],
+        [
+          66904224,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          66906113,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          66908073,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          66909657,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          66911366,
+          2,
+          "Not all CUDA events might have been collected."
+        ],
+        [
+          66912941,
+          1,
+          "Number of CUDA events collected: \t791."
+        ],
+        [
+          74056365,
+          1,
+          "Number of CUPTI events produced: \t802, CUPTI buffers: 50."
+        ]
+      ]
+    },
+    {
+      "report": "phase13-e2-resource.5.sqlite",
+      "trial": "phase13-e2-resource-nsys-b250-r1-single-append_prefill",
+      "batch": 250,
+      "scenario": "append_prefill",
+      "chunk": 1,
+      "sample_count": 1300,
+      "median_interval_ns": 100000,
+      "max_interval_ns": 100001,
+      "kernel_count": 283,
+      "kernel_span_ms": 62.5216,
+      "kernel_busy_sum_ms": 60.755256,
+      "coverage": 1.0,
+      "diagnostics": [
+        [
+          -12021150690,
+          1,
+          "Profiling stopped due to cudaProfilerStop API invoked in the application."
+        ],
+        [
+          0,
+          1,
+          "Profiling has started."
+        ],
+        [
+          20353682,
+          1,
+          "Profiling started due to cudaProfilerStart API invoked in the application."
+        ],
+        [
+          61214807,
+          1,
+          "Number of GPU Metrics events collected: \t1301."
+        ],
+        [
+          67413479,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67420235,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          67422738,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67426070,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          67428015,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67431642,
+          1,
+          "Number of NVTX events collected: \t1."
+        ],
+        [
+          67439532,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          67441417,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          67443665,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          67445191,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          67446925,
+          2,
+          "Not all CUDA events might have been collected."
+        ],
+        [
+          67448607,
+          1,
+          "Number of CUDA events collected: \t763."
+        ],
+        [
+          102017448,
+          1,
+          "Profiling has stopped."
+        ],
+        [
+          111550299,
+          1,
+          "Number of CUPTI events produced: \t774, CUPTI buffers: 50."
+        ]
+      ]
+    },
+    {
+      "report": "phase13-e2-resource.6.sqlite",
+      "trial": "phase13-e2-resource-nsys-b250-r1-single-full_prefill",
+      "batch": 250,
+      "scenario": "full_prefill",
+      "chunk": 1,
+      "sample_count": 3099,
+      "median_interval_ns": 100000,
+      "max_interval_ns": 100001,
+      "kernel_count": 283,
+      "kernel_span_ms": 224.303877,
+      "kernel_busy_sum_ms": 223.004639,
+      "coverage": 1.0,
+      "diagnostics": [
+        [
+          -15040668082,
+          1,
+          "Profiling stopped due to cudaProfilerStop API invoked in the application."
+        ],
+        [
+          0,
+          1,
+          "Profiling has started."
+        ],
+        [
+          20317026,
+          1,
+          "Profiling started due to cudaProfilerStart API invoked in the application."
+        ],
+        [
+          65965724,
+          1,
+          "Number of GPU Metrics events collected: \t3100."
+        ],
+        [
+          67942068,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67949011,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          67951576,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67955004,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          67956850,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67960338,
+          1,
+          "Number of NVTX events collected: \t1."
+        ],
+        [
+          67968039,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          67969916,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          67971890,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          67973497,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          67975233,
+          2,
+          "Not all CUDA events might have been collected."
+        ],
+        [
+          67976820,
+          1,
+          "Number of CUDA events collected: \t623."
+        ],
+        [
+          261298931,
+          1,
+          "Profiling has stopped."
+        ],
+        [
+          271524788,
+          1,
+          "Number of CUPTI events produced: \t634, CUPTI buffers: 50."
+        ]
+      ]
+    },
+    {
+      "report": "phase13-e2-resource.7.sqlite",
+      "trial": "phase13-e2-resource-nsys-b250-r1-single-full_prefill",
+      "batch": 250,
+      "scenario": "full_prefill",
+      "chunk": 2,
+      "sample_count": 1311,
+      "median_interval_ns": 100000,
+      "max_interval_ns": 100001,
+      "kernel_count": 283,
+      "kernel_span_ms": 91.039111,
+      "kernel_busy_sum_ms": 89.229826,
+      "coverage": 1.0,
+      "diagnostics": [
+        [
+          -490103802,
+          1,
+          "Profiling stopped due to cudaProfilerStop API invoked in the application."
+        ],
+        [
+          0,
+          1,
+          "Profiling has started."
+        ],
+        [
+          20897049,
+          1,
+          "Profiling started due to cudaProfilerStart API invoked in the application."
+        ],
+        [
+          61420518,
+          1,
+          "Number of GPU Metrics events collected: \t1312."
+        ],
+        [
+          67643944,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67648735,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          67650423,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67653050,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          67654317,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          67657153,
+          1,
+          "Number of NVTX events collected: \t1."
+        ],
+        [
+          67662371,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          67663649,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          67665050,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          67666166,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          67667384,
+          2,
+          "Not all CUDA events might have been collected."
+        ],
+        [
+          67668677,
+          1,
+          "Number of CUDA events collected: \t735."
+        ],
+        [
+          129227601,
+          1,
+          "Profiling has stopped."
+        ],
+        [
+          138972524,
+          1,
+          "Number of CUPTI events produced: \t746, CUPTI buffers: 50."
+        ]
+      ]
+    },
+    {
+      "report": "phase13-e2-resource.8.sqlite",
+      "trial": "phase13-e2-resource-nsys-b250-r1-baseline-decode_only",
+      "batch": 250,
+      "scenario": "decode_only",
+      "chunk": 1,
+      "sample_count": 1014,
+      "median_interval_ns": 100000,
+      "max_interval_ns": 100001,
+      "kernel_count": 367,
+      "kernel_span_ms": 35.296511,
+      "kernel_busy_sum_ms": 31.87016,
+      "coverage": 1.0,
+      "diagnostics": [
+        [
+          -13804727031,
+          1,
+          "Profiling stopped due to cudaProfilerStop API invoked in the application."
+        ],
+        [
+          0,
+          1,
+          "Profiling has started."
+        ],
+        [
+          20269143,
+          1,
+          "Profiling started due to cudaProfilerStart API invoked in the application."
+        ],
+        [
+          60636314,
+          1,
+          "Number of GPU Metrics events collected: \t1015."
+        ],
+        [
+          73301390,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          73309542,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          73311834,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          73325600,
+          2,
+          "No NVTX events collected. Does the process use NVTX?"
+        ],
+        [
+          73327501,
+          2,
+          "Not all NVTX events might have been collected."
+        ],
+        [
+          73331509,
+          1,
+          "Number of NVTX events collected: \t1."
+        ],
+        [
+          73339359,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          73341207,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          73343213,
+          2,
+          "CUDA profiling might have not been started correctly."
+        ],
+        [
+          73344742,
+          2,
+          "No CUDA events collected. Does the process use CUDA?"
+        ],
+        [
+          73346461,
+          2,
+          "Not all CUDA events might have been collected."
+        ],
+        [
+          73348686,
+          1,
+          "Number of CUDA events collected: \t875."
+        ],
+        [
+          75155110,
+          1,
+          "Profiling has stopped."
+        ],
+        [
+          84950702,
+          1,
+          "Number of CUPTI events produced: \t886, CUPTI buffers: 50."
+        ]
+      ]
+    }
+  ],
+  "nsys_overhead_context": "Current GPU metrics are per-device samples. The alltoallv_perf process remained present, but pre-run and post-run idle checks showed 0% GPU, SM and memory utilization. Concurrent GPU activity during the selected captures cannot be attributed per process by these counters.",
+  "limitations": [
+    "SM Issue, Tensor Active, SMs Active, and DRAM bandwidth are Nsight Systems activity/throughput indicators, not total GPU FLOP utilization.",
+    "No L2 bandwidth or per-precision FLOP/s series is available in the selected AD10x metric set.",
+    "One repetition per workload condition. Full prefill chunk 1 and chunk 2 are separate captures."
+  ]
+}

@@ -14,7 +14,7 @@
 | [Phase10](phase10/README.md) | 随背景工作量增加干扰次数 | 原六点、10～250 全整数密集扫描、每波一条的新配置补充 |
 | [Phase11](phase11/README.md) | SM 活跃率、显存带宽时间线及逐层 kernel 分析 | 整段采样、前向放大、28 层对齐及启动间隙分析 |
 | [Phase12](phase12/README.md) | 链路吞吐、每波四并发干扰、token budget 拆分 | 三个主实验，以及六档视图、256/512 新增 token 补充 |
-| [Phase13](phase13/README.md) | BF16 Tensor 算力效率与计算优化上界 | 仅[实验二](phase13/experiment2-compute/README.md)完成，含两张NCU逐层图与原版两张SVG |
+| [Phase13](phase13/README.md) | BF16 Tensor算力效率、计算优化上界与GPU资源时间线 | 仅[实验二](phase13/experiment2-compute/README.md)完成，含NCU逐层图、六项Nsight Systems时间线与原版两张SVG |
 
 Phase1～6 未在这里另设结果图目录，原始结果及验收见相应阶段报告。
 
@@ -34,7 +34,7 @@ Phase1～6 未在这里另设结果图目录，原始结果及验收见相应阶
 - 全输出背景 TPOT、干扰后窗口 TPOT、干扰请求自己的 TTFT 分别回答不同问题。背景输出128/64 token 时通常有127/63个输出间隔，均摊到128个 token 的补充指标另行标注。
 - 重复数和误差定义随实验变化。Phase7 展示逐请求分布或中位数，Phase9 多用中位数及最小/最大值，Phase10～12多用重复间均值 ± 样本标准差，Phase13按各图说明选用中位数或完整代表记录。
 - Append 复用已预热的历史 KV 并计算新增输入。Full 使用冷缓存标识，重新计算历史与新增输入。各组历史长度和缓存生命周期需按各自 README 比较。
-- SM Active、显存带宽百分比、BF16 Tensor 算力效率采用不同计量口径。Phase11 的资源采样间隔为100微秒，Phase13 的算术计数以 kernel 为单位。
+- SM Active、显存带宽百分比、BF16 Tensor 算力效率采用不同计量口径。Phase11及Phase13补充时间线使用100微秒GPU活动采样，Phase13的BF16算术计数以kernel为单位。
 - Socket / RoCE 使用100 Gb/s链路。当前 GPU KV 传输的 RoCE 路径经过主机内存中转。传输跨度与逐层同步调用累计都包含软件开销或等待，独立链路吞吐见 Phase12 实验一。
 - 静态 PPD 路径已经验证，动态策略收益仍未验证。干扰次数随 batch 改变的实验应结合波次规则解释曲线斜率。
 
